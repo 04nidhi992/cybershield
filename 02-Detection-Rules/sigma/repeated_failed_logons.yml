@@ -1,0 +1,24 @@
+title: Single Failed Windows Logon Event
+id: 519f3976-25c0-4de2-a5df-2761e8500201
+name: failed_windows_logon
+status: test
+description: Base event rule for Windows Security Event 4625; aggregation is defined by the separate repeated-failure correlation rule.
+author: CyberShield Detection Engineering
+date: 2026-12-26
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+falsepositives:
+  - Users with stale saved credentials or misconfigured services
+level: informational
+tags:
+  - attack.credential_access
+fields:
+  - IpAddress
+  - TargetUserName
+  - computer
+  - timestamp

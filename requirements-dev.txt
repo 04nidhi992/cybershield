@@ -1,0 +1,4 @@
+# Development-time syntax and Sigma rule validation (Python 3.11+).
+PyYAML>=6.0.2,<7
+sigma-cli>=4.2,<5
+pySigma-validators-sigmahq>=0.30,<1

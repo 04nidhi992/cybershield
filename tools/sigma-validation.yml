@@ -1,0 +1,10 @@
+# Offline pySigma core validators. SigmaHQ convention validators that download
+# taxonomy data are run separately when their data cache is available.
+validators:
+  - dangling_condition
+  - dangling_detection
+  - duplicate_name
+  - duplicate_title
+  - identifier_existence
+  - identifier_uniqueness
+  - invalid_modifier_combinations

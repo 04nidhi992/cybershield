@@ -1,0 +1,4 @@
+.venv/
+.validator-home/
+__pycache__/
+*.py[cod]

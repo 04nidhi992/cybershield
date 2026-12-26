@@ -1,0 +1,24 @@
+title: New Windows User Account Created
+id: 519f3976-25c0-4de2-a5df-2761e8500203
+status: test
+description: Detects creation of a Windows user account so the actor and subsequent group changes can be reviewed.
+author: CyberShield Detection Engineering
+date: 2026-12-26
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Approved onboarding, service account provisioning, or application installation
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136
+fields:
+  - SubjectUserName
+  - TargetUserName
+  - computer
+  - timestamp

@@ -1,0 +1,28 @@
+title: Suspicious PowerShell Download or Encoded Execution Indicators
+id: 519f3976-25c0-4de2-a5df-2761e8500202
+status: test
+description: Identifies PowerShell script text containing common encoded execution or remote retrieval indicators for analyst review.
+author: CyberShield Detection Engineering
+date: 2026-12-26
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection_event:
+    EventID: 4104
+  selection_process:
+    ScriptBlockText|contains:
+      - DownloadString
+      - FromBase64String
+      - Invoke-Expression
+  condition: selection_event and selection_process
+falsepositives:
+  - Approved administration scripts that retrieve content or decode configuration
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+fields:
+  - computer
+  - ScriptBlockText
+  - Path

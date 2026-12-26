@@ -1,0 +1,23 @@
+title: Multiple Failed Windows Logons from One Source
+id: 519f3976-25c0-4de2-a5df-2761e8500207
+name: many_failed_logins
+status: test
+description: Detects five or more Windows failed logon events for the same source and target in five minutes.
+author: CyberShield Detection Engineering
+date: 2026-12-26
+correlation:
+  type: event_count
+  rules:
+    - 519f3976-25c0-4de2-a5df-2761e8500201
+  group-by:
+    - IpAddress
+    - TargetUserName
+  timespan: 5m
+  condition:
+    gte: 5
+falsepositives:
+  - Users with stale saved credentials or misconfigured services
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1110

@@ -1,0 +1,18 @@
+title: Successful Windows Network Logon
+id: 519f3976-25c0-4de2-a5df-2761e8500206
+name: successful_network_logon
+status: test
+description: Base event for the ordered failed-logon then successful-logon correlation; ordinary successful network logons are not inherently malicious.
+author: CyberShield Detection Engineering
+date: 2026-12-26
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 3
+  condition: selection
+falsepositives:
+  - Routine network authentication
+level: informational

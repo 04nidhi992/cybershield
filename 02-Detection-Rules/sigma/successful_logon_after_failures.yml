@@ -1,0 +1,26 @@
+title: Successful Logon Following Repeated Failures
+id: 519f3976-25c0-4de2-a5df-2761e8500205
+name: successful_after_failures
+status: test
+description: Detects five failed logon events followed by a successful network logon for the same account and source, all within five minutes.
+author: CyberShield Detection Engineering
+date: 2026-12-26
+correlation:
+  type: temporal_ordered
+  rules:
+    - failed_windows_logon
+    - failed_windows_logon
+    - failed_windows_logon
+    - failed_windows_logon
+    - failed_windows_logon
+    - successful_network_logon
+  group-by:
+    - IpAddress
+    - TargetUserName
+  timespan: 5m
+falsepositives:
+  - User correcting a mistyped password during a brief period of service trouble
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110

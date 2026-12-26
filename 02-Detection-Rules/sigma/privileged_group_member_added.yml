@@ -1,0 +1,27 @@
+title: Member Added to Local Administrators Group
+id: 519f3976-25c0-4de2-a5df-2761e8500204
+status: test
+description: Detects an account being added to the local Administrators group.
+author: CyberShield Detection Engineering
+date: 2026-12-26
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_event:
+    EventID: 4732
+  selection_group:
+    TargetUserName: Administrators
+  condition: selection_event and selection_group
+falsepositives:
+  - Approved privileged access requests and endpoint maintenance
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098.007
+fields:
+  - SubjectUserName
+  - MemberName
+  - TargetUserName
+  - TargetDomainName
+  - computer

@@ -1,0 +1,210 @@
+{
+  "project": "CyberShield",
+  "generated_at_utc": "2026-12-26T05:00:00+00:00",
+  "validation": {
+    "rule_files": 7,
+    "rules": [
+      {
+        "file": "multiple_failed_logons.yml",
+        "id": "519f3976-25c0-4de2-a5df-2761e8500207",
+        "title": "Multiple Failed Windows Logons from One Source",
+        "type": "correlation",
+        "status": "passed"
+      },
+      {
+        "file": "new_local_user_account.yml",
+        "id": "519f3976-25c0-4de2-a5df-2761e8500203",
+        "title": "New Windows User Account Created",
+        "type": "event",
+        "status": "passed"
+      },
+      {
+        "file": "privileged_group_member_added.yml",
+        "id": "519f3976-25c0-4de2-a5df-2761e8500204",
+        "title": "Member Added to Local Administrators Group",
+        "type": "event",
+        "status": "passed"
+      },
+      {
+        "file": "repeated_failed_logons.yml",
+        "id": "519f3976-25c0-4de2-a5df-2761e8500201",
+        "title": "Single Failed Windows Logon Event",
+        "type": "event",
+        "status": "passed"
+      },
+      {
+        "file": "successful_logon_after_failures.yml",
+        "id": "519f3976-25c0-4de2-a5df-2761e8500205",
+        "title": "Successful Logon Following Repeated Failures",
+        "type": "correlation",
+        "status": "passed"
+      },
+      {
+        "file": "successful_network_logon.yml",
+        "id": "519f3976-25c0-4de2-a5df-2761e8500206",
+        "title": "Successful Windows Network Logon",
+        "type": "event",
+        "status": "passed"
+      },
+      {
+        "file": "suspicious_powershell.yml",
+        "id": "519f3976-25c0-4de2-a5df-2761e8500202",
+        "title": "Suspicious PowerShell Download or Encoded Execution Indicators",
+        "type": "event",
+        "status": "passed"
+      }
+    ],
+    "errors": [],
+    "yaml_parser": "PyYAML safe_load",
+    "sigma": {
+      "status": "passed",
+      "method": "PyYAML parse, pySigma collection/reference resolution, sigma-cli offline core validators",
+      "rules_loaded": 7,
+      "correlations": 2,
+      "references_resolved": 7,
+      "sigmahq_convention_profile": {
+        "status": "blocked",
+        "reason": "The full SigmaHQ profile was attempted but needs remote ATT&CK/taxonomy data; network access was denied by the environment."
+      },
+      "errors": [],
+      "tool_versions": {
+        "PyYAML": "6.0.5",
+        "pySigma": "2.5.0",
+        "sigma-cli": "4.2.0",
+        "pySigma-validators-sigmahq": "0.30.0"
+      },
+      "cli_exit_code": 0,
+      "cli_output": "\n=== Summary ===\nFound 0 errors, 0 condition errors and 0 issues.\nNo rule errors found.\nNo condition errors found.\nNo validation issues found.\nParsing Sigma rules\nChecking Sigma rules\n",
+      "matcher": {
+        "status": "passed",
+        "method": "sigma-cli match against native-field JSONL fixture (--ignore-logsource)",
+        "events_processed": 12,
+        "matches": 12,
+        "matches_by_rule_id": {
+          "519f3976-25c0-4de2-a5df-2761e8500201": 5,
+          "519f3976-25c0-4de2-a5df-2761e8500202": 1,
+          "519f3976-25c0-4de2-a5df-2761e8500203": 1,
+          "519f3976-25c0-4de2-a5df-2761e8500204": 1,
+          "519f3976-25c0-4de2-a5df-2761e8500205": 1,
+          "519f3976-25c0-4de2-a5df-2761e8500206": 2,
+          "519f3976-25c0-4de2-a5df-2761e8500207": 1
+        },
+        "ordinary_success_negative": true
+      }
+    }
+  },
+  "dataset": {
+    "path": "datasets\\windows_security_events.jsonl",
+    "events": 12,
+    "synthetic": true
+  },
+  "detection_counts": {
+    "suspicious_powershell": 1,
+    "new_user_account": 1,
+    "privileged_group_add": 1,
+    "repeated_failed_logons": 1,
+    "success_after_failures": 1
+  },
+  "checks": [
+    {
+      "name": "five failures produce one threshold alert",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "matching success after failures is correlated",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "encoded PowerShell indicator is detected",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "account creation is detected",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "Administrators addition is detected",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "ordinary network success is not correlated",
+      "passed": true,
+      "observed": "no alert"
+    },
+    {
+      "name": "ordinary PowerShell and non-Administrators group change are negative",
+      "passed": true,
+      "observed": "negative controls produced no additional alert"
+    },
+    {
+      "name": "four failures stay below the five-event threshold",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "success with a different source does not correlate",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "success with a different account does not correlate",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "success outside the five-minute window does not correlate",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "Event 4732 maps TargetUserName to group and MemberName to added account",
+      "passed": true,
+      "observed": "native 4732 fields preserved"
+    },
+    {
+      "name": "pySigma matcher returns expected rule matches",
+      "passed": true,
+      "observed": 12
+    }
+  ],
+  "findings": [
+    {
+      "rule": "suspicious_powershell",
+      "timestamp": "2026-01-14T08:12:00Z",
+      "computer": "WS-018.invalid"
+    },
+    {
+      "rule": "new_user_account",
+      "timestamp": "2026-01-14T08:20:00Z",
+      "computer": "DC-01.invalid"
+    },
+    {
+      "rule": "privileged_group_add",
+      "timestamp": "2026-01-14T08:24:00Z",
+      "computer": "WS-030.invalid",
+      "group_name": "Administrators",
+      "member_name": "new.contractor",
+      "group_domain": "WS-030"
+    },
+    {
+      "rule": "repeated_failed_logons",
+      "timestamp": "2026-01-14T08:02:00Z",
+      "source_ip": "198.51.100.24",
+      "target_user": "j.smith",
+      "count": 5
+    },
+    {
+      "rule": "success_after_failures",
+      "timestamp": "2026-01-14T08:03:00Z",
+      "source_ip": "198.51.100.24",
+      "target_user": "j.smith",
+      "prior_failures": 5
+    }
+  ],
+  "result": "passed"
+}

@@ -1,0 +1,7 @@
+technique_id,technique_name,tactic,detection_reference,coverage_status,relevance
+T1110,Brute Force,Credential Access,"CS-WIN-001; CS-WIN-002",Implemented and fixture-tested,"Repeated authentication failures and a subsequent success are observable in Windows Security events."
+T1059.001,PowerShell,Execution,CS-WIN-003,Implemented and fixture-tested,"Script block telemetry can expose suspicious encoded or remote retrieval indicators."
+T1136,Create Account,Persistence,CS-WIN-004,Implemented and fixture-tested,"Event 4720 supports account-creation detection but this rule does not distinguish local from domain accounts."
+T1098.007,Additional Local or Domain Groups,Persistence; Privilege Escalation,CS-WIN-005,Implemented and fixture-tested,"Event 4732 records a local security-enabled group membership addition; the Administrators group is privileged."
+T1078,Valid Accounts,Initial Access,CS-WIN-002,Context only; no independent detection,"A success after failures is suspicious in context, but an ordinary 4624 does not prove valid-account abuse."
+T1059,Command and Scripting Interpreter,Execution,None,Gap,"Only a narrow PowerShell script-block indicator rule exists; other interpreters are not covered."
